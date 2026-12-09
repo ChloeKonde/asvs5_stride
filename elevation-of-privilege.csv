@@ -1,0 +1,48 @@
+ASVS Chapter,Section,Req ID,Level,Requirement Description
+V1 Encoding and Sanitization,Injection Prevention,V1.2.5,L1,Verify OS calls use parameterized OS queries or contextual command-line output encoding to prevent OS command injection.
+V1 Encoding and Sanitization,Sanitization,V1.3.2,L1,Verify the application avoids eval() or dynamic code execution; sanitize user input if unavoidable.
+V1 Encoding and Sanitization,Sanitization,V1.3.7,L2,"Verify templates are not built from untrusted input; if unavoidable, that input is sanitized or strictly validated."
+V1 Encoding and Sanitization,Deserialization,V1.5.2,L2,Verify deserialization of untrusted data restricts object types (e.g. an allowlist) and never uses mechanisms known to be insecure.
+V2 Validation and Business Logic,Documentation,V2.1.3,L2,Verify business logic limits and validations are documented per-user and globally.
+V2 Validation and Business Logic,Input Validation,V2.2.2,L1,Verify input validation is enforced at a trusted service layer not only client-side.
+V2 Validation and Business Logic,Business Logic,V2.3.1,L1,Verify business logic flows are processed in expected sequential order without skipping steps.
+V2 Validation and Business Logic,Business Logic,V2.3.2,L2,Verify business logic limits are implemented per documentation to prevent exploitation.
+V2 Validation and Business Logic,Business Logic,V2.3.5,L3,Verify high-value business logic flows require multi-user approval to prevent unauthorized or accidental actions.
+V3 Web Frontend Security,Browser Origin,V3.5.2,L1,Verify CORS preflight cannot be bypassed for sensitive functionality.
+V3 Web Frontend Security,Browser Origin,V3.5.4,L2,Verify separate applications are hosted on different hostnames to leverage same-origin policy.
+V3 Web Frontend Security,Browser Origin,V3.5.5,L2,Verify postMessage messages are discarded if the origin is not trusted or syntax is invalid.
+V4 API and Web Service,WebSocket,V4.4.2,L2,Verify the Origin header is checked against an allowlist during the WebSocket handshake.
+V5 File Handling,File Storage,V5.3.1,L1,Verify files stored in public folders are not executed as server-side code.
+V6 Authentication,General Auth,V6.3.2,L1,Verify default user accounts are not present or are disabled.
+V6 Authentication,General Auth,V6.3.4,L2,"Verify no undocumented authentication pathways exist, and controls and authentication strength are consistent across pathways."
+V8 Authorization,Authorization Documentation,V8.1.1,L1,Verify authorization documentation defines function-level and data-specific access rules based on permissions and resource attributes.
+V8 Authorization,Authorization Documentation,V8.1.2,L2,Verify authorization documentation defines field-level read and write access rules based on permissions and resource attributes.
+V8 Authorization,Authorization Documentation,V8.1.3,L3,"Verify documentation defines the environmental and contextual attributes (e.g. time, location, IP, device) used for security decisions."
+V8 Authorization,Authorization Documentation,V8.1.4,L3,"Verify documentation defines how environmental and contextual factors are used in authentication and authorization decisions, with risk thresholds and actions."
+V8 Authorization,General Design,V8.2.1,L1,Verify function-level access is restricted to consumers with explicit permissions.
+V8 Authorization,General Design,V8.2.2,L1,Verify data-specific access is restricted to consumers with explicit permissions to mitigate IDOR/BOLA.
+V8 Authorization,General Design,V8.2.3,L2,Verify field-level access is restricted to consumers with explicit permissions to mitigate BOPLA.
+V8 Authorization,General Design,V8.2.4,L3,"Verify adaptive controls using environmental and contextual attributes apply to authentication and authorization, at session start and during the session."
+V8 Authorization,Operation Level,V8.3.1,L1,Verify authorization rules are enforced at a trusted service layer not relying on client-side controls.
+V8 Authorization,Operation Level,V8.3.2,L3,Verify changes to authorization values are applied immediately with mitigating controls if not.
+V8 Authorization,Operation Level,V8.3.3,L3,Verify access is based on the originating subject's permissions not an intermediary service's permissions.
+V8 Authorization,Other Auth,V8.4.1,L2,Verify multi-tenant applications use cross-tenant controls to prevent cross-tenant operations.
+V8 Authorization,Other Auth,V8.4.2,L3,"Verify admin interface access uses continuous identity verification, device posture checks and contextual risk analysis, not network location alone."
+V10 OAuth and OIDC,OAuth Client,V10.2.3,L3,Verify OAuth client only requests required scopes in authorization requests.
+V10 OAuth and OIDC,OAuth Resource Server,V10.3.1,L2,Verify resource server only accepts access tokens intended for that service via audience validation.
+V10 OAuth and OIDC,OAuth Resource Server,V10.3.2,L2,"Verify the resource server bases authorization on access token claims, including 'sub', 'scope' and 'authorization_details' when present."
+V10 OAuth and OIDC,OAuth Resource Server,V10.3.4,L2,"Verify the resource server checks the access token meets the required authentication strength, methods or recentness."
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.11,L2,Verify authorization server only assigns required scopes to the OAuth client.
+V10 OAuth and OIDC,Consent Management,V10.7.1,L2,"Verify the authorization server obtains user consent for each authorization request, always prompting when the client identity is not assured."
+V10 OAuth and OIDC,Consent Management,V10.7.2,L2,"Verify consent prompts clearly show what is requested (scopes, resource server, authorization details), the application and how long access lasts."
+V10 OAuth and OIDC,Consent Management,V10.7.3,L2,"Verify users can review, modify and revoke consents granted through the authorization server."
+V13 Configuration,Backend Comms,V13.2.2,L2,Verify backend component communications use accounts with least necessary privileges.
+V13 Configuration,Secret Management,V13.3.2,L2,Verify access to secret assets follows the principle of least privilege.
+V13 Configuration,Info Leakage,V13.4.2,L2,Verify debug modes are disabled for all components in production.
+V13 Configuration,Info Leakage,V13.4.5,L2,Verify documentation and monitoring endpoints are not exposed unless explicitly intended.
+V15 Secure Coding and Architecture,Architecture,V15.2.1,L1,Verify the application only contains components that have not breached the documented remediation timeframes.
+V15 Secure Coding and Architecture,Architecture,V15.2.3,L2,Verify production environment only includes required functionality; no test code or dev functionality.
+V15 Secure Coding and Architecture,Architecture,V15.2.4,L3,Verify third-party components and transitive dependencies are from expected repositories with no dependency confusion risk.
+V15 Secure Coding and Architecture,Architecture,V15.2.5,L3,"Verify extra protections, such as sandboxing or isolation, surround dangerous functionality and risky third-party components."
+V15 Secure Coding and Architecture,Defensive,V15.3.3,L2,Verify countermeasures protect against mass assignment by limiting allowed fields per controller and action.
+V16 Security Logging and Error Handling,Error Handling,V16.5.3,L2,"Verify the application fails gracefully and securely, with no fail-open conditions when exceptions occur."

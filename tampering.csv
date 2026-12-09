@@ -1,0 +1,137 @@
+ASVS Chapter,Section,Req ID,Level,Requirement Description
+V1 Encoding and Sanitization,Architecture,V1.1.1,L2,"Verify input is decoded into canonical form only once, only when encoded data is expected, and before it is processed."
+V1 Encoding and Sanitization,Architecture,V1.1.2,L2,Verify output encoding is performed as a final step or by the interpreter itself.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.1,L1,Verify output encoding for HTTP/HTML/XML is context-relevant to avoid changing document structure.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.2,L1,Verify untrusted data in dynamic URLs is encoded per context and only safe URL protocols are permitted.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.3,L1,Verify output encoding/escaping is used when dynamically building JavaScript content including JSON.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.4,L1,Verify database queries use parameterized queries or ORMs to prevent SQL/NoSQL injection.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.5,L1,Verify OS calls use parameterized OS queries or contextual command-line output encoding to prevent OS command injection.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.6,L2,Verify the application protects against LDAP injection.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.7,L2,Verify the application is protected against XPath injection via query parameterization or precompiled queries.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.8,L2,Verify LaTeX processors are configured securely with an allowlist of commands.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.9,L2,Verify special characters in regular expressions are escaped to prevent metacharacter misinterpretation.
+V1 Encoding and Sanitization,Injection Prevention,V1.2.10,L3,"Verify CSV export follows RFC 4180 escaping, and fields starting with =, +, -, @, tab or null are escaped with a single quote in CSV and spreadsheet exports."
+V1 Encoding and Sanitization,Sanitization,V1.3.1,L1,Verify untrusted HTML input from WYSIWYG editors is sanitized using a well-known library.
+V1 Encoding and Sanitization,Sanitization,V1.3.2,L1,Verify the application avoids eval() or dynamic code execution; sanitize user input if unavoidable.
+V1 Encoding and Sanitization,Sanitization,V1.3.3,L2,Verify data passed to dangerous contexts is sanitized beforehand.
+V1 Encoding and Sanitization,Sanitization,V1.3.4,L2,"Verify user-supplied SVG is sanitized to an allowlist of safe tags and attributes (no scripts, no foreignObject)."
+V1 Encoding and Sanitization,Sanitization,V1.3.5,L2,Verify user-supplied template/expression language content is sanitized or disabled.
+V1 Encoding and Sanitization,Sanitization,V1.3.7,L2,"Verify templates are not built from untrusted input; if unavoidable, that input is sanitized or strictly validated."
+V1 Encoding and Sanitization,Sanitization,V1.3.8,L2,Verify untrusted input is sanitized before use in JNDI queries and JNDI is configured securely.
+V1 Encoding and Sanitization,Sanitization,V1.3.9,L2,Verify content is sanitized before being sent to memcache to prevent injection attacks.
+V1 Encoding and Sanitization,Sanitization,V1.3.10,L2,Verify format strings are sanitized before processing to prevent unexpected resolution.
+V1 Encoding and Sanitization,Sanitization,V1.3.11,L2,Verify user input is sanitized before passing to mail systems to prevent SMTP/IMAP injection.
+V1 Encoding and Sanitization,Memory,V1.4.1,L2,Verify memory-safe string operations are used to prevent stack/buffer/heap overflows.
+V1 Encoding and Sanitization,Memory,V1.4.2,L2,Verify sign/range/input validation techniques are used to prevent integer overflows.
+V1 Encoding and Sanitization,Memory,V1.4.3,L2,Verify dynamically allocated memory is released and references to freed memory are nulled.
+V1 Encoding and Sanitization,Deserialization,V1.5.1,L1,Verify XML parsers use restrictive config and external entity resolution is disabled to prevent XXE.
+V1 Encoding and Sanitization,Deserialization,V1.5.2,L2,Verify deserialization of untrusted data restricts object types (e.g. an allowlist) and never uses mechanisms known to be insecure.
+V1 Encoding and Sanitization,Deserialization,V1.5.3,L3,Verify different parsers for same data type parse consistently using same encoding.
+V2 Validation and Business Logic,Input Validation,V2.2.1,L1,Verify input is validated against an allowlist or expected structure (L1: input used for business or security decisions; L2 and up: all input).
+V2 Validation and Business Logic,Input Validation,V2.2.2,L1,Verify input validation is enforced at a trusted service layer not only client-side.
+V2 Validation and Business Logic,Input Validation,V2.2.3,L2,Verify combinations of related data items are reasonable according to predefined rules.
+V2 Validation and Business Logic,Business Logic,V2.3.1,L1,Verify business logic flows are processed in expected sequential order without skipping steps.
+V2 Validation and Business Logic,Business Logic,V2.3.2,L2,Verify business logic limits are implemented per documentation to prevent exploitation.
+V2 Validation and Business Logic,Business Logic,V2.3.3,L2,Verify transactions use rollback on failure to maintain correct state.
+V2 Validation and Business Logic,Business Logic,V2.3.4,L2,Verify business logic locking mechanisms prevent double-booking of limited resources.
+V3 Web Frontend Security,Content Interpretation,V3.2.1,L1,Verify controls prevent browsers from rendering content in an incorrect context.
+V3 Web Frontend Security,Content Interpretation,V3.2.2,L1,Verify content displayed as text uses safe rendering functions to prevent unintended execution.
+V3 Web Frontend Security,Content Interpretation,V3.2.3,L3,Verify the application avoids DOM clobbering via explicit variable declarations and strict type checking.
+V3 Web Frontend Security,Browser Security Headers,V3.4.3,L2,"Verify a CSP sets object-src 'none', base-uri 'none' and an allowlist or nonces/hashes (L3: per-response nonces or hashes)."
+V3 Web Frontend Security,Browser Security Headers,V3.4.4,L2,Verify all HTTP responses contain X-Content-Type-Options: nosniff.
+V3 Web Frontend Security,Browser Security Headers,V3.4.6,L2,Verify the CSP header uses frame-ancestors directive to prevent clickjacking.
+V3 Web Frontend Security,Browser Security Headers,V3.4.8,L3,Verify document-rendering responses (e.g. text/html) send Cross-Origin-Opener-Policy: same-origin or same-origin-allow-popups.
+V3 Web Frontend Security,Browser Origin,V3.5.1,L1,"Verify that, if CORS preflight is not relied on, sensitive requests are checked with anti-forgery tokens or non-safelisted headers."
+V3 Web Frontend Security,Browser Origin,V3.5.2,L1,Verify CORS preflight cannot be bypassed for sensitive functionality.
+V3 Web Frontend Security,Browser Origin,V3.5.3,L1,Verify sensitive functionality uses appropriate HTTP methods or Sec-Fetch-* header validation.
+V3 Web Frontend Security,Browser Origin,V3.5.5,L2,Verify postMessage messages are discarded if the origin is not trusted or syntax is invalid.
+V3 Web Frontend Security,External Resource Integrity,V3.6.1,L3,"Verify externally hosted client-side assets are static, versioned and use SRI, or have a documented exception."
+V3 Web Frontend Security,Other Browser,V3.7.1,L2,Verify only supported and secure client-side technologies are used.
+V3 Web Frontend Security,Other Browser,V3.7.5,L3,Verify the application behaves as documented if the browser does not support expected security features.
+V4 API and Web Service,Generic Web Service,V4.1.1,L1,"Verify every HTTP response with a body has a Content-Type matching the content, including a safe charset."
+V4 API and Web Service,Generic Web Service,V4.1.4,L3,Verify only explicitly supported HTTP methods can be used; unused methods are blocked.
+V4 API and Web Service,HTTP Msg Structure,V4.2.1,L2,Verify all components determine HTTP message boundaries correctly to prevent request smuggling.
+V4 API and Web Service,HTTP Msg Structure,V4.2.2,L3,Verify Content-Length does not conflict with actual content length to prevent smuggling attacks.
+V4 API and Web Service,HTTP Msg Structure,V4.2.3,L3,Verify the application does not send/accept HTTP/2 or HTTP/3 messages with connection-specific headers.
+V4 API and Web Service,HTTP Msg Structure,V4.2.4,L3,Verify HTTP/2 and HTTP/3 requests reject headers with CR/LF sequences to prevent header injection.
+V4 API and Web Service,WebSocket,V4.4.2,L2,Verify the Origin header is checked against an allowlist during the WebSocket handshake.
+V5 File Handling,Documentation,V5.1.1,L2,"Verify documentation defines permitted file types, expected extensions, maximum size (including unpacked) and safe handling for each upload feature."
+V5 File Handling,File Upload,V5.2.2,L1,"Verify accepted files, including those in archives, have expected extensions and matching content (L1: files used for decisions; L2 and up: all files)."
+V5 File Handling,File Upload,V5.2.5,L3,Verify the application does not allow uploading compressed files containing symlinks unless required.
+V5 File Handling,File Storage,V5.3.1,L1,Verify files stored in public folders are not executed as server-side code.
+V5 File Handling,File Storage,V5.3.2,L1,Verify file paths use internally generated data not user input; strictly validate if user input is required.
+V5 File Handling,File Storage,V5.3.3,L3,Verify server-side file decompression ignores user-provided path information to prevent zip slip.
+V5 File Handling,File Download,V5.4.2,L2,Verify file names served are encoded or sanitized to prevent injection attacks.
+V5 File Handling,File Download,V5.4.3,L2,Verify files from untrusted sources are scanned by antivirus to prevent serving known malicious content.
+V6 Authentication,Password Security,V6.2.3,L1,Verify password change requires both current and new password.
+V6 Authentication,Password Security,V6.2.8,L1,Verify the application verifies passwords exactly as received without truncation or transformation.
+V6 Authentication,Lifecycle,V6.4.3,L2,Verify a secure password reset process is implemented that does not bypass MFA.
+V6 Authentication,Lifecycle,V6.4.6,L3,Verify admins can initiate password reset but cannot choose the user password.
+V6 Authentication,Out-of-Band,V6.6.2,L2,Verify OOB auth requests/codes/tokens are bound to the original authentication request.
+V6 Authentication,Cryptographic Auth,V6.7.1,L3,Verify certificates used to verify cryptographic auth assertions are stored protected from modification.
+V6 Authentication,Identity Provider,V6.8.2,L2,Verify presence and integrity of digital signatures on authentication assertions are always validated.
+V6 Authentication,Identity Provider,V6.8.4,L2,"Verify the application checks the authentication strength, methods and recentness returned by the IdP, assuming the weakest when they are absent."
+V7 Session Management,Fundamental Session,V7.2.1,L1,Verify all session token verification uses a trusted backend service.
+V7 Session Management,Fundamental Session,V7.2.4,L1,"Verify a new session token is issued on authentication and re-authentication, and the previous token is terminated."
+V7 Session Management,Session Termination,V7.4.1,L1,Verify session termination disallows any further use of the session token.
+V7 Session Management,Session Termination,V7.4.2,L1,Verify all active sessions are terminated when a user account is disabled or deleted.
+V7 Session Management,Session Abuse,V7.5.1,L2,"Verify full re-authentication is required before modifying account attributes that affect authentication (e.g. email, phone, MFA, recovery data)."
+V7 Session Management,Federated Re-auth,V7.6.1,L2,Verify session lifetime and termination between RPs and IdPs behave as documented.
+V8 Authorization,Operation Level,V8.3.1,L1,Verify authorization rules are enforced at a trusted service layer not relying on client-side controls.
+V8 Authorization,Operation Level,V8.3.2,L3,Verify changes to authorization values are applied immediately with mitigating controls if not.
+V8 Authorization,Other Auth,V8.4.1,L2,Verify multi-tenant applications use cross-tenant controls to prevent cross-tenant operations.
+V9 Self-contained Tokens,Token Integrity,V9.1.1,L1,Verify self-contained tokens are validated using digital signature or MAC before accepting contents.
+V9 Self-contained Tokens,Token Integrity,V9.1.2,L1,Verify only allowlisted algorithms can create/verify self-contained tokens; None algorithm disallowed.
+V9 Self-contained Tokens,Token Integrity,V9.1.3,L1,Verify key material for validating tokens is from trusted pre-configured sources; jku/x5u/jwk validated.
+V10 OAuth and OIDC,Generic OAuth,V10.1.2,L2,Verify client only accepts authorization server values from flows initiated by the same user agent session.
+V10 OAuth and OIDC,OAuth Client,V10.2.1,L2,Verify OAuth client protects against CSRF triggering token requests via PKCE or state parameter.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.1,L1,Verify authorization server validates redirect URIs against client-specific allowlist using exact string comparison.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.7,L2,"Verify unauthenticated dynamic client registration validates client metadata, obtains user consent and warns the user about untrusted clients."
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.13,L3,Verify grant type code is always used together with pushed authorization requests (PAR).
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.15,L3,"Verify, for server-side clients, the authorization server ensures authorization_details comes from the client backend untampered (e.g. via PAR or JAR)."
+V10 OAuth and OIDC,OIDC Client,V10.5.5,L2,"Verify OIDC back-channel logout tokens have type 'logout+jwt', contain the 'event' claim and contain no 'nonce' claim."
+V11 Cryptography,Inventory,V11.1.2,L2,"Verify a regularly updated cryptographic inventory lists all keys, algorithms and certificates, where each key may be used and what data it may protect."
+V11 Cryptography,Inventory,V11.1.3,L3,Verify cryptographic discovery mechanisms identify all cryptography instances in the system.
+V11 Cryptography,Implementation,V11.2.5,L3,Verify all cryptographic modules fail securely without enabling vulnerabilities such as Padding Oracle attacks.
+V11 Cryptography,Encryption,V11.3.1,L1,Verify insecure block modes (e.g. ECB) and weak padding schemes (e.g. PKCS#1 v1.5) are not used.
+V11 Cryptography,Encryption,V11.3.2,L1,Verify only approved ciphers and modes such as AES-GCM are used.
+V11 Cryptography,Encryption,V11.3.3,L2,Verify encrypted data is protected against unauthorized modification using authenticated encryption or MAC.
+V11 Cryptography,Encryption,V11.3.4,L3,Verify nonces and IVs are not reused for more than one key-data pair.
+V11 Cryptography,Encryption,V11.3.5,L3,Verify encrypt-then-MAC mode is used for any combination of encryption and MAC algorithms.
+V11 Cryptography,Hashing,V11.4.1,L1,Verify only approved hash functions are used for cryptographic purposes; MD5 and other disallowed functions are never used for them.
+V11 Cryptography,Hashing,V11.4.3,L2,"Verify hashes for signatures, data authentication and integrity are collision-resistant with at least 256-bit output (128-bit where only second pre-image resistance is needed)."
+V11 Cryptography,Public Key,V11.6.2,L3,Verify approved algorithms with secure parameters are used for key exchange to prevent MITM.
+V12 Secure Communication,TLS Security,V12.1.1,L1,Verify only the latest recommended TLS versions are enabled with the latest as the preferred option.
+V12 Secure Communication,TLS Security,V12.1.2,L2,"Verify only recommended cipher suites are enabled, strongest preferred; L3 supports only forward-secrecy suites."
+V12 Secure Communication,HTTPS External,V12.2.1,L1,Verify TLS is used for all connectivity to external HTTP-based services without fallback to unencrypted.
+V12 Secure Communication,Service-to-Service,V12.3.1,L2,"Verify an encrypted protocol such as TLS is used for all inbound and outbound connections, with no fallback to unencrypted protocols."
+V12 Secure Communication,Service-to-Service,V12.3.2,L2,Verify TLS clients validate certificates received before communicating with a TLS server.
+V12 Secure Communication,Service-to-Service,V12.3.3,L2,"Verify TLS or equivalent is used for all internal HTTP-based service connectivity, with no fallback to unencrypted communication."
+V12 Secure Communication,Service-to-Service,V12.3.4,L2,"Verify internal TLS connections use trusted certificates; with internal or self-signed certificates, consumers trust only specific internal CAs and certificates."
+V12 Secure Communication,Service-to-Service,V12.3.5,L3,"Verify intra-service communications use strong, replay-resistant authentication such as mTLS."
+V13 Configuration,Backend Comms,V13.2.4,L2,Verify an allowlist defines external resources the application is permitted to communicate with.
+V13 Configuration,Backend Comms,V13.2.5,L2,Verify the web or application server has an allowlist of resources it may send requests to or load data or files from.
+V13 Configuration,Backend Comms,V13.2.6,L3,Verify application follows documented configuration for each service connection including timeouts and retry strategies.
+V13 Configuration,Secret Management,V13.3.3,L3,Verify all cryptographic operations use an isolated security module to protect key material.
+V13 Configuration,Info Leakage,V13.4.2,L2,Verify debug modes are disabled for all components in production.
+V14 Data Protection,General,V14.2.5,L3,Verify caching mechanisms only cache responses with expected content type and do not cache sensitive dynamic content.
+V15 Secure Coding and Architecture,Documentation,V15.1.2,L2,"Verify an SBOM-style inventory of all third-party libraries is maintained, and components come from trusted, maintained repositories."
+V15 Secure Coding and Architecture,Documentation,V15.1.4,L3,Verify documentation highlights third-party libraries considered to be risky components.
+V15 Secure Coding and Architecture,Documentation,V15.1.5,L3,Verify documentation highlights parts of the application using dangerous functionality.
+V15 Secure Coding and Architecture,Architecture,V15.2.3,L2,Verify production environment only includes required functionality; no test code or dev functionality.
+V15 Secure Coding and Architecture,Architecture,V15.2.4,L3,Verify third-party components and transitive dependencies are from expected repositories with no dependency confusion risk.
+V15 Secure Coding and Architecture,Architecture,V15.2.5,L3,"Verify extra protections, such as sandboxing or isolation, surround dangerous functionality and risky third-party components."
+V15 Secure Coding and Architecture,Defensive,V15.3.3,L2,Verify countermeasures protect against mass assignment by limiting allowed fields per controller and action.
+V15 Secure Coding and Architecture,Defensive,V15.3.5,L2,"Verify the application checks variables are of the correct type and uses strict comparisons, to avoid type juggling."
+V15 Secure Coding and Architecture,Defensive,V15.3.6,L2,Verify JavaScript code prevents prototype pollution by using Set() or Map() instead of object literals.
+V15 Secure Coding and Architecture,Defensive,V15.3.7,L2,"Verify defenses against HTTP parameter pollution, especially when the framework does not distinguish parameter sources."
+V15 Secure Coding and Architecture,Safe Concurrency,V15.4.1,L3,Verify shared objects in multi-threaded code use thread-safe types and synchronization to avoid race conditions.
+V15 Secure Coding and Architecture,Safe Concurrency,V15.4.2,L3,Verify checks on resource state and dependent actions are atomic to prevent TOCTOU race conditions.
+V15 Secure Coding and Architecture,Safe Concurrency,V15.4.3,L3,Verify locks are used consistently and locking logic stays within the resource-managing code.
+V16 Security Logging and Error Handling,General Logging,V16.2.3,L2,Verify the application only stores or broadcasts logs to files and services documented in the log inventory.
+V16 Security Logging and Error Handling,Log Protection,V16.4.1,L2,Verify all logging components encode data to prevent log injection.
+V16 Security Logging and Error Handling,Log Protection,V16.4.2,L2,Verify logs are protected from unauthorized access and cannot be modified.
+V16 Security Logging and Error Handling,Log Protection,V16.4.3,L2,"Verify logs are securely sent to a logically separate system for analysis, detection, alerting and escalation."
+V17 WebRTC,Media,V17.2.2,L2,Verify the media server uses approved DTLS cipher suites and a secure protection profile for DTLS-SRTP.
+V17 WebRTC,Media,V17.2.3,L2,Verify SRTP authentication is checked at the media server to prevent RTP injection.
+V17 WebRTC,Media,V17.2.8,L3,"Verify the DTLS certificate is checked against the SDP fingerprint attribute, and the media stream is terminated if the check fails."

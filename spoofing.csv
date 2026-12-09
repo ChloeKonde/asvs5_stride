@@ -1,0 +1,124 @@
+ASVS Chapter,Section,Req ID,Level,Requirement Description
+V3 Web Frontend Security,Cookie Setup,V3.3.1,L1,Verify cookies have the Secure attribute set and use __Secure- or __Host- prefix.
+V3 Web Frontend Security,Cookie Setup,V3.3.3,L2,Verify cookies use the __Host- prefix unless explicitly designed to be shared with other hosts.
+V3 Web Frontend Security,Browser Security Headers,V3.4.1,L1,Verify all responses include Strict-Transport-Security with a max-age of at least 1 year (L2 and up: including subdomains).
+V3 Web Frontend Security,Browser Security Headers,V3.4.3,L2,"Verify a CSP sets object-src 'none', base-uri 'none' and an allowlist or nonces/hashes (L3: per-response nonces or hashes)."
+V3 Web Frontend Security,Browser Origin,V3.5.3,L1,Verify sensitive functionality uses appropriate HTTP methods or Sec-Fetch-* header validation.
+V3 Web Frontend Security,Browser Origin,V3.5.5,L2,Verify postMessage messages are discarded if the origin is not trusted or syntax is invalid.
+V3 Web Frontend Security,External Resource Integrity,V3.6.1,L3,"Verify externally hosted client-side assets are static, versioned and use SRI, or have a documented exception."
+V3 Web Frontend Security,Other Browser,V3.7.2,L2,Verify automatic redirects to external domains only go to allowlisted destinations.
+V3 Web Frontend Security,Other Browser,V3.7.3,L3,"Verify users are notified, with an option to cancel, before being redirected outside the application's control."
+V3 Web Frontend Security,Other Browser,V3.7.4,L3,Verify the application top-level domain is added to the HSTS preload list.
+V4 API and Web Service,Generic Web Service,V4.1.3,L2,"Verify HTTP header fields set by intermediaries (e.g. X-Real-IP, X-Forwarded-*, X-User-ID) cannot be overridden by the end-user."
+V4 API and Web Service,Generic Web Service,V4.1.5,L3,Verify per-message digital signatures are used for highly sensitive requests or requests that traverse several systems.
+V4 API and Web Service,WebSocket,V4.4.1,L1,Verify WebSocket over TLS (WSS) is used for all WebSocket connections.
+V4 API and Web Service,WebSocket,V4.4.2,L2,Verify the Origin header is checked against an allowlist during the WebSocket handshake.
+V4 API and Web Service,WebSocket,V4.4.3,L2,Verify dedicated tokens complying with session management requirements are used if standard session management is unavailable.
+V4 API and Web Service,WebSocket,V4.4.4,L2,Verify dedicated WebSocket session tokens are obtained through the authenticated HTTPS session.
+V6 Authentication,Auth Documentation,V6.1.1,L1,Verify documentation defines how rate limiting and anti-automation stop credential attacks without allowing malicious account lockout.
+V6 Authentication,Auth Documentation,V6.1.2,L2,Verify a list of context-specific words is documented to prevent their use in passwords.
+V6 Authentication,Password Security,V6.2.1,L1,Verify user-set passwords are at least 8 characters.
+V6 Authentication,Password Security,V6.2.2,L1,Verify users can change their password.
+V6 Authentication,Password Security,V6.2.3,L1,Verify password change requires both current and new password.
+V6 Authentication,Password Security,V6.2.4,L1,Verify new or changed passwords are checked against at least the top 3000 common passwords that match the policy.
+V6 Authentication,Password Security,V6.2.5,L1,Verify passwords of any composition can be used without character type restrictions.
+V6 Authentication,Password Security,V6.2.6,L1,Verify password fields use type=password to mask entry.
+V6 Authentication,Password Security,V6.2.7,L1,Verify paste functionality and password managers are permitted.
+V6 Authentication,Password Security,V6.2.8,L1,Verify the application verifies passwords exactly as received without truncation or transformation.
+V6 Authentication,Password Security,V6.2.9,L2,Verify passwords of at least 64 characters are permitted.
+V6 Authentication,Password Security,V6.2.10,L2,Verify passwords stay valid until compromised; no forced periodic rotation.
+V6 Authentication,Password Security,V6.2.11,L2,Verify context-specific wordlist is used to prevent easily guessable passwords.
+V6 Authentication,Password Security,V6.2.12,L2,Verify passwords are checked against a set of breached passwords.
+V6 Authentication,General Auth,V6.3.1,L1,Verify controls to prevent credential stuffing and password brute force are implemented.
+V6 Authentication,General Auth,V6.3.2,L1,Verify default user accounts are not present or are disabled.
+V6 Authentication,General Auth,V6.3.3,L2,"Verify MFA or a combination of single-factor mechanisms is required; for L3, one factor is hardware-based and phishing-resistant."
+V6 Authentication,General Auth,V6.3.4,L2,"Verify no undocumented authentication pathways exist, and controls and authentication strength are consistent across pathways."
+V6 Authentication,General Auth,V6.3.6,L3,Verify email is not used as a single-factor or multi-factor authentication mechanism.
+V6 Authentication,Lifecycle,V6.4.1,L1,"Verify system-generated initial passwords are random, follow the password policy, expire quickly or after first use, and cannot become the long-term password."
+V6 Authentication,Lifecycle,V6.4.2,L1,Verify password hints and knowledge-based authentication are not present.
+V6 Authentication,Lifecycle,V6.4.3,L2,Verify a secure password reset process is implemented that does not bypass MFA.
+V6 Authentication,Lifecycle,V6.4.4,L2,Verify loss of MFA factor requires identity proofing at the same level as enrollment.
+V6 Authentication,Lifecycle,V6.4.6,L3,Verify admins can initiate password reset but cannot choose the user password.
+V6 Authentication,MFA,V6.5.1,L2,"Verify lookup secrets, OOB codes and TOTPs can be used successfully only once."
+V6 Authentication,MFA,V6.5.3,L2,"Verify lookup secrets, OOB codes and TOTP seeds are generated with a CSPRNG."
+V6 Authentication,MFA,V6.5.4,L2,Verify lookup secrets and OOB codes have at least 20 bits of entropy.
+V6 Authentication,MFA,V6.5.5,L2,"Verify OOB requests, codes and tokens expire within 10 minutes, and TOTPs within 30 seconds."
+V6 Authentication,MFA,V6.5.6,L3,"Verify any authentication factor, including physical devices, can be revoked after theft or other loss."
+V6 Authentication,MFA,V6.5.7,L3,Verify biometric authentication is only used as a secondary factor.
+V6 Authentication,MFA,V6.5.8,L3,Verify TOTPs are checked against a trusted time source not a client-provided time.
+V6 Authentication,Out-of-Band,V6.6.1,L2,"Verify phone/SMS OTP is offered only for validated numbers, with a stronger alternative and risk information; not at all for L3."
+V6 Authentication,Out-of-Band,V6.6.2,L2,Verify OOB auth requests/codes/tokens are bound to the original authentication request.
+V6 Authentication,Out-of-Band,V6.6.3,L2,Verify code-based OOB mechanisms are protected against brute force with rate limiting.
+V6 Authentication,Cryptographic Auth,V6.7.2,L3,Verify the challenge nonce is at least 64 bits and statistically unique over device lifetime.
+V6 Authentication,Identity Provider,V6.8.1,L2,Verify user identity cannot be spoofed across supported identity providers.
+V6 Authentication,Identity Provider,V6.8.2,L2,Verify presence and integrity of digital signatures on authentication assertions are always validated.
+V6 Authentication,Identity Provider,V6.8.3,L2,Verify SAML assertions are uniquely processed and used only once within validity period.
+V6 Authentication,Identity Provider,V6.8.4,L2,"Verify the application checks the authentication strength, methods and recentness returned by the IdP, assuming the weakest when they are absent."
+V7 Session Management,Session Documentation,V7.1.1,L2,Verify session inactivity timeout and maximum lifetime are documented with justification.
+V7 Session Management,Fundamental Session,V7.2.1,L1,Verify all session token verification uses a trusted backend service.
+V7 Session Management,Fundamental Session,V7.2.2,L1,Verify the application uses dynamically generated self-contained or reference tokens not static keys.
+V7 Session Management,Fundamental Session,V7.2.3,L1,"Verify reference session tokens are unique, generated with a CSPRNG and have at least 128 bits of entropy."
+V7 Session Management,Fundamental Session,V7.2.4,L1,"Verify a new session token is issued on authentication and re-authentication, and the previous token is terminated."
+V7 Session Management,Session Timeout,V7.3.1,L2,Verify there is an inactivity timeout enforcing re-authentication per risk analysis.
+V7 Session Management,Session Timeout,V7.3.2,L2,Verify there is an absolute maximum session lifetime enforcing re-authentication per risk analysis.
+V7 Session Management,Session Termination,V7.4.1,L1,Verify session termination disallows any further use of the session token.
+V7 Session Management,Session Termination,V7.4.2,L1,Verify all active sessions are terminated when a user account is disabled or deleted.
+V7 Session Management,Session Termination,V7.4.3,L2,"Verify users can terminate all other sessions after changing or removing any authentication factor, including a password reset."
+V7 Session Management,Session Termination,V7.4.5,L2,Verify administrators can terminate active sessions for individual or all users.
+V7 Session Management,Session Abuse,V7.5.1,L2,"Verify full re-authentication is required before modifying account attributes that affect authentication (e.g. email, phone, MFA, recovery data)."
+V7 Session Management,Session Abuse,V7.5.3,L3,Verify further authentication is required before highly sensitive transactions or operations.
+V7 Session Management,Federated Re-auth,V7.6.1,L2,Verify session lifetime and termination between RPs and IdPs behave as documented.
+V7 Session Management,Federated Re-auth,V7.6.2,L2,Verify session creation requires user consent or explicit action preventing silent session creation.
+V8 Authorization,Other Auth,V8.4.2,L3,"Verify admin interface access uses continuous identity verification, device posture checks and contextual risk analysis, not network location alone."
+V9 Self-contained Tokens,Token Integrity,V9.1.1,L1,Verify self-contained tokens are validated using digital signature or MAC before accepting contents.
+V9 Self-contained Tokens,Token Integrity,V9.1.2,L1,Verify only allowlisted algorithms can create/verify self-contained tokens; None algorithm disallowed.
+V9 Self-contained Tokens,Token Integrity,V9.1.3,L1,Verify key material for validating tokens is from trusted pre-configured sources; jku/x5u/jwk validated.
+V9 Self-contained Tokens,Token Content,V9.2.1,L1,Verify token validity time span is checked and tokens outside validity window are rejected.
+V9 Self-contained Tokens,Token Content,V9.2.2,L2,Verify receiving service validates token is correct type for its intended purpose.
+V9 Self-contained Tokens,Token Content,V9.2.3,L2,Verify service only accepts tokens intended for use with that service via audience validation.
+V9 Self-contained Tokens,Token Content,V9.2.4,L2,Verify tokens issued to different audiences contain audience restrictions to prevent reuse.
+V10 OAuth and OIDC,Generic OAuth,V10.1.2,L2,Verify client only accepts authorization server values from flows initiated by the same user agent session.
+V10 OAuth and OIDC,OAuth Client,V10.2.2,L2,Verify OAuth client defends against mix-up attacks when interacting with multiple authorization servers.
+V10 OAuth and OIDC,OAuth Resource Server,V10.3.3,L2,Verify resource server identifies users from non-reassignable claims combining iss and sub.
+V10 OAuth and OIDC,OAuth Resource Server,V10.3.5,L3,Verify resource server requires sender-constrained access tokens via mTLS or DPoP.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.1,L1,Verify authorization server validates redirect URIs against client-specific allowlist using exact string comparison.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.2,L1,Verify authorization codes can only be used once; second use triggers revocation of issued tokens.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.3,L1,Verify authorization code is short-lived (max 10 min for L1/L2; 1 min for L3).
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.4,L1,Verify only required grants are allowed; implicit and ROPC flows must not be used.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.5,L1,Verify refresh token replay is mitigated for public clients with sender-constrained tokens (DPoP or mTLS); rotation is acceptable only for L1/L2.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.6,L2,Verify PKCE is required for authorization code grant; plain code_challenge_method is disallowed.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.7,L2,"Verify unauthenticated dynamic client registration validates client metadata, obtains user consent and warns the user about untrusted clients."
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.8,L2,"Verify refresh tokens have an absolute expiration, even with sliding expiration."
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.9,L2,Verify refresh tokens and reference access tokens can be revoked by an authorized user in the authorization server UI.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.10,L2,Verify confidential client is authenticated for all backchannel requests.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.14,L3,Verify authorization server issues only sender-constrained Proof-of-Possession access tokens.
+V10 OAuth and OIDC,OAuth Auth Server,V10.4.16,L3,Verify client is confidential and strong client authentication based on public-key cryptography is required.
+V10 OAuth and OIDC,OIDC Client,V10.5.1,L2,Verify client mitigates ID token replay attacks by matching nonce claim to nonce sent in auth request.
+V10 OAuth and OIDC,OIDC Client,V10.5.2,L2,Verify client uniquely identifies user from non-reassignable ID token claims such as sub.
+V10 OAuth and OIDC,OIDC Client,V10.5.3,L2,Verify client rejects attempts by malicious auth server to impersonate another auth server.
+V10 OAuth and OIDC,OIDC Client,V10.5.4,L2,Verify client validates ID token aud claim equals client_id value.
+V11 Cryptography,Implementation,V11.2.1,L2,Verify industry-validated implementations are used for cryptographic operations.
+V11 Cryptography,Implementation,V11.2.3,L2,"Verify all cryptographic primitives give at least 128 bits of security, based on algorithm, key size and configuration."
+V11 Cryptography,Random Values,V11.5.1,L2,Verify non-guessable random values use CSPRNG with at least 128 bits of entropy.
+V11 Cryptography,Random Values,V11.5.2,L3,Verify the random number generation mechanism works securely even under heavy demand.
+V11 Cryptography,Public Key,V11.6.2,L3,Verify approved algorithms with secure parameters are used for key exchange to prevent MITM.
+V12 Secure Communication,TLS Security,V12.1.1,L1,Verify only the latest recommended TLS versions are enabled with the latest as the preferred option.
+V12 Secure Communication,TLS Security,V12.1.2,L2,"Verify only recommended cipher suites are enabled, strongest preferred; L3 supports only forward-secrecy suites."
+V12 Secure Communication,TLS Security,V12.1.3,L2,Verify mTLS client certificates are trusted before using the certificate identity for authentication or authorization.
+V12 Secure Communication,TLS Security,V12.1.4,L3,Verify proper certificate revocation such as OCSP Stapling is enabled and configured.
+V12 Secure Communication,HTTPS External,V12.2.1,L1,Verify TLS is used for all connectivity to external HTTP-based services without fallback to unencrypted.
+V12 Secure Communication,HTTPS External,V12.2.2,L1,Verify external facing services use publicly trusted TLS certificates.
+V12 Secure Communication,Service-to-Service,V12.3.2,L2,Verify TLS clients validate certificates received before communicating with a TLS server.
+V12 Secure Communication,Service-to-Service,V12.3.4,L2,"Verify internal TLS connections use trusted certificates; with internal or self-signed certificates, consumers trust only specific internal CAs and certificates."
+V12 Secure Communication,Service-to-Service,V12.3.5,L3,"Verify intra-service communications use strong, replay-resistant authentication such as mTLS."
+V13 Configuration,Config Documentation,V13.1.4,L3,Verify documentation defines critical secrets and a schedule for rotating them.
+V13 Configuration,Backend Comms,V13.2.1,L2,"Verify backend component communications are authenticated with individual service accounts, short-term tokens or certificates, not static passwords or API keys."
+V13 Configuration,Backend Comms,V13.2.3,L2,Verify service authentication credentials are not default credentials.
+V13 Configuration,Secret Management,V13.3.3,L3,Verify all cryptographic operations use an isolated security module to protect key material.
+V13 Configuration,Secret Management,V13.3.4,L3,Verify secrets are configured to expire and be rotated per application documentation.
+V15 Secure Coding and Architecture,Architecture,V15.2.3,L2,Verify production environment only includes required functionality; no test code or dev functionality.
+V15 Secure Coding and Architecture,Architecture,V15.2.4,L3,Verify third-party components and transitive dependencies are from expected repositories with no dependency confusion risk.
+V15 Secure Coding and Architecture,Defensive,V15.3.4,L2,"Verify proxies and middleware pass the user's original IP in trusted fields, and the application uses it for logging and security decisions."
+V17 WebRTC,Media,V17.2.1,L2,Verify the DTLS certificate key is managed per the documented cryptographic key management policy.
+V17 WebRTC,Media,V17.2.2,L2,Verify the media server uses approved DTLS cipher suites and a secure protection profile for DTLS-SRTP.
+V17 WebRTC,Media,V17.2.8,L3,"Verify the DTLS certificate is checked against the SDP fingerprint attribute, and the media stream is terminated if the check fails."

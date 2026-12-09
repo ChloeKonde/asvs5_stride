@@ -1,0 +1,16 @@
+ASVS Chapter,Section,Req ID,Level,Requirement Description
+V4 API and Web Service,Generic Web Service,V4.1.5,L3,Verify per-message digital signatures are used for highly sensitive requests or requests that traverse several systems.
+V14 Data Protection,Documentation,V14.1.2,L2,"Verify each sensitive data protection level has documented requirements covering encryption, integrity, retention, logging and access controls."
+V16 Security Logging and Error Handling,Documentation,V16.1.1,L2,"Verify an inventory documents logging at each layer: events, formats, storage, use, access control and retention."
+V16 Security Logging and Error Handling,General Logging,V16.2.1,L2,Verify each log entry includes necessary metadata (when where who what) for timeline investigation.
+V16 Security Logging and Error Handling,General Logging,V16.2.2,L2,"Verify logging time sources are synchronized, and timestamps use UTC or an explicit time zone offset."
+V16 Security Logging and Error Handling,General Logging,V16.2.3,L2,Verify the application only stores or broadcasts logs to files and services documented in the log inventory.
+V16 Security Logging and Error Handling,General Logging,V16.2.4,L2,Verify logs can be read and correlated by the log processor preferably using a common format.
+V16 Security Logging and Error Handling,General Logging,V16.2.5,L2,Verify sensitive data is logged only as its protection level allows (e.g. no credentials; session tokens only hashed or masked).
+V16 Security Logging and Error Handling,Security Events,V16.3.1,L2,Verify all authentication operations are logged including successful and unsuccessful attempts.
+V16 Security Logging and Error Handling,Security Events,V16.3.2,L2,Verify failed authorization attempts are logged; L3 must log all authorization decisions.
+V16 Security Logging and Error Handling,Security Events,V16.3.3,L2,Verify the application logs security events defined in documentation and attempts to bypass security controls.
+V16 Security Logging and Error Handling,Security Events,V16.3.4,L2,Verify the application logs unexpected errors and security control failures such as backend TLS failures.
+V16 Security Logging and Error Handling,Log Protection,V16.4.1,L2,Verify all logging components encode data to prevent log injection.
+V16 Security Logging and Error Handling,Log Protection,V16.4.2,L2,Verify logs are protected from unauthorized access and cannot be modified.
+V16 Security Logging and Error Handling,Log Protection,V16.4.3,L2,"Verify logs are securely sent to a logically separate system for analysis, detection, alerting and escalation."

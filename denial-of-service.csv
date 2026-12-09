@@ -1,0 +1,41 @@
+ASVS Chapter,Section,Req ID,Level,Requirement Description
+V1 Encoding and Sanitization,Sanitization,V1.3.12,L3,"Verify regular expressions are free from exponential backtracking and untrusted input is sanitized, to mitigate ReDoS."
+V1 Encoding and Sanitization,Memory,V1.4.3,L2,Verify dynamically allocated memory is released and references to freed memory are nulled.
+V2 Validation and Business Logic,Documentation,V2.1.3,L2,Verify business logic limits and validations are documented per-user and globally.
+V2 Validation and Business Logic,Business Logic,V2.3.2,L2,Verify business logic limits are implemented per documentation to prevent exploitation.
+V2 Validation and Business Logic,Business Logic,V2.3.4,L2,Verify business logic locking mechanisms prevent double-booking of limited resources.
+V2 Validation and Business Logic,Anti-automation,V2.4.1,L2,Verify anti-automation controls protect against excessive calls that could cause data exfiltration or DoS.
+V2 Validation and Business Logic,Anti-automation,V2.4.2,L3,Verify business logic flows require realistic human timing to prevent rapid automated submissions.
+V3 Web Frontend Security,Cookie Setup,V3.3.5,L3,Verify cookie name and value length combined does not exceed 4096 bytes.
+V4 API and Web Service,HTTP Msg Structure,V4.2.5,L3,Verify requests the application builds and sends do not have URIs or header fields too long for the receiving component.
+V4 API and Web Service,GraphQL,V4.3.1,L2,Verify query allowlists or depth/cost limiting prevent GraphQL DoS from expensive nested queries.
+V5 File Handling,Documentation,V5.1.1,L2,"Verify documentation defines permitted file types, expected extensions, maximum size (including unpacked) and safe handling for each upload feature."
+V5 File Handling,File Upload,V5.2.1,L1,Verify the application only accepts files of a size it can process without causing DoS.
+V5 File Handling,File Upload,V5.2.3,L2,Verify compressed files are checked against maximum uncompressed size and maximum number of files before decompression.
+V5 File Handling,File Upload,V5.2.4,L3,Verify file size quotas and maximum number of files per user are enforced.
+V5 File Handling,File Upload,V5.2.6,L3,Verify uploaded images with excessive pixel sizes are rejected to prevent pixel flood attacks.
+V6 Authentication,Auth Documentation,V6.1.1,L1,Verify documentation defines how rate limiting and anti-automation stop credential attacks without allowing malicious account lockout.
+V6 Authentication,General Auth,V6.3.1,L1,Verify controls to prevent credential stuffing and password brute force are implemented.
+V6 Authentication,Lifecycle,V6.4.5,L3,Verify renewal instructions for expiring authentication mechanisms are sent in time to renew before they expire.
+V6 Authentication,Out-of-Band,V6.6.3,L2,Verify code-based OOB mechanisms are protected against brute force with rate limiting.
+V6 Authentication,Out-of-Band,V6.6.4,L3,Verify push notifications for MFA use rate limiting to prevent push bombing attacks.
+V7 Session Management,Session Documentation,V7.1.2,L2,Verify documentation defines how many concurrent sessions are allowed and behavior when limit is reached.
+V10 OAuth and OIDC,OpenID Provider,V10.6.2,L2,Verify the OpenID Provider prevents forced-logout denial of service by asking the user to confirm or validating id_token_hint.
+V11 Cryptography,Random Values,V11.5.2,L3,Verify the random number generation mechanism works securely even under heavy demand.
+V13 Configuration,Config Documentation,V13.1.2,L3,Verify documentation defines maximum concurrent connections and behavior when limit is reached.
+V13 Configuration,Config Documentation,V13.1.3,L3,Verify documentation defines resource management strategies for all external systems including timeouts and retry limits.
+V13 Configuration,Backend Comms,V13.2.6,L3,Verify application follows documented configuration for each service connection including timeouts and retry strategies.
+V15 Secure Coding and Architecture,Documentation,V15.1.3,L2,Verify documentation identifies time-consuming functionality and defines defenses against availability loss.
+V15 Secure Coding and Architecture,Architecture,V15.2.2,L2,Verify defenses against availability loss from resource-demanding functionality are implemented.
+V15 Secure Coding and Architecture,Safe Concurrency,V15.4.3,L3,Verify locks are used consistently and locking logic stays within the resource-managing code.
+V15 Secure Coding and Architecture,Safe Concurrency,V15.4.4,L3,"Verify resource allocation policies prevent thread starvation by giving fair access, for example with thread pools."
+V16 Security Logging and Error Handling,Error Handling,V16.5.2,L2,Verify the application continues to operate securely when external resource access fails.
+V16 Security Logging and Error Handling,Error Handling,V16.5.3,L2,"Verify the application fails gracefully and securely, with no fail-open conditions when exceptions occur."
+V16 Security Logging and Error Handling,Error Handling,V16.5.4,L3,Verify a last-resort error handler catches all unhandled exceptions to prevent process termination.
+V17 WebRTC,TURN Server,V17.1.2,L3,Verify the TURN service is not susceptible to resource exhaustion when users open large numbers of ports.
+V17 WebRTC,Media,V17.2.4,L2,Verify the media server continues processing incoming media when encountering malformed SRTP packets.
+V17 WebRTC,Media,V17.2.5,L3,Verify the media server continues processing media during a flood of SRTP packets from legitimate users.
+V17 WebRTC,Media,V17.2.6,L3,Verify the media server is not vulnerable to the DTLS ClientHello race condition.
+V17 WebRTC,Media,V17.2.7,L3,Verify audio/video recording mechanisms continue processing media during an SRTP packet flood.
+V17 WebRTC,Signaling,V17.3.1,L2,Verify the signaling server handles floods by implementing rate limiting at the signaling level.
+V17 WebRTC,Signaling,V17.3.2,L2,Verify the signaling server handles malformed messages without causing a denial of service condition.
